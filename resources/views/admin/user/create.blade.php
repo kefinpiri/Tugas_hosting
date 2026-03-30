@@ -1,46 +1,101 @@
 @extends('layouts.admin')
 
+@push('styles')
+    <style>
+        .form-control {
+            background-color: #fff !important;
+            border: 1px solid #ced4da !important;
+            border-radius: 5px !important;
+            padding: 6px 10px !important;
+            font-size: 13px !important;
+            height: auto !important;
+        }
+
+        .form-control:focus {
+            border-color: #86b7fe !important;
+            box-shadow: 0 0 0 2px rgba(13, 110, 253, 0.15) !important;
+        }
+
+        .card {
+            max-width: 450px;
+        }
+
+        .card-header h5 {
+            font-size: 15px;
+        }
+
+        label.fw-bold {
+            font-size: 13px;
+        }
+
+        .btn {
+            font-size: 13px;
+            padding: 5px 18px;
+        }
+    </style>
+@endpush
+
 @section('content')
     <div class="container mt-4">
-        <h1 class="mb-4">Tambah User</h1>
+        <div class="card" style="max-width: 450px;">
 
-        {{-- Tampilkan error validasi --}}
-        @if ($errors->any())
-            <div class="alert alert-danger">
-                <ul class="mb-0">
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
-
-        <form action="{{ route('admin.user.store') }}" method="POST">
-            @csrf
-
-            <div class="form-group mb-3">
-                <label for="name">Nama</label>
-                <input type="text" name="name" id="name" class="form-control" value="{{ old('name') }}" required>
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Tambah User</h5>
             </div>
 
-            <div class="form-group mb-3">
-                <label for="email">Email</label>
-                <input type="email" name="email" id="email" class="form-control" value="{{ old('email') }}"
-                    required>
+            <div class="card-body">
+
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('admin.user.store') }}" method="POST">
+                    @csrf
+
+                    <div class="form-group mb-2">
+                        <label class="fw-bold">Nama</label>
+                        <input type="text" name="name" class="form-control" value="{{ old('name') }}"
+                            placeholder="Masukkan nama" required>
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label class="fw-bold">Email</label>
+                        <input type="email" name="email" class="form-control" value="{{ old('email') }}"
+                            placeholder="Masukkan email" required>
+                    </div>
+
+                    <div class="form-group mb-2">
+                        <label class="fw-bold">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Masukkan password"
+                            required>
+                    </div>
+
+                    <div class="form-group mb-3">
+                        <label class="fw-bold">Role</label>
+                        <select name="role" class="form-control" required>
+                            <option value="">-- Pilih Role --</option>
+                            @foreach ($roles as $role)
+                                <option value="{{ $role->name }}" {{ old('role') == $role->name ? 'selected' : '' }}>
+                                    {{ $role->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Simpan</button>
+                        <a href="{{ route('admin.user.index') }}" class="btn btn-secondary">Kembali</a>
+                    </div>
+
+                </form>
             </div>
 
-            <div class="form-group mb-3">
-                <label for="password">Password</label>
-                <input type="password" name="password" id="password" class="form-control" required>
-            </div>
-
-            <button type="submit" class="btn btn-primary">
-                Simpan
-            </button>
-
-            <a href="{{ route('admin.user.index') }}" class="btn btn-secondary">
-                Kembali
-            </a>
-        </form>
+        </div>
     </div>
 @endsection

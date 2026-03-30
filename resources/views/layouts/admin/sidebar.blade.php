@@ -39,7 +39,16 @@
                         <p>Permissions</p>
                     </a>
                 </li>
-
+                <li class="nav-item">
+                    <form action="{{ route('logout') }}" method="POST">
+                        @csrf
+                        <button type="submit" class="nav-link border-0 w-100 text-start text-danger bg-transparent"
+                            style="color: #dc3545 !important;">
+                            <i class="bi bi-box-arrow-right text-danger"></i>
+                            <p class="text-danger">Logout</p>
+                        </button>
+                    </form>
+                </li>
             </ul>
 
         </nav>

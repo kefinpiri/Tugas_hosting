@@ -18,7 +18,6 @@ class AdminMiddleware
         if ($request->user()->role !== 'admin') {
             abort(403, 'ANDA BUKAN ADMIN');
         }
-
         return $next($request);
     }
 }
