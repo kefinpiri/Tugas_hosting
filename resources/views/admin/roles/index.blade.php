@@ -43,6 +43,11 @@
             font-size: 12px;
             padding: 4px 12px;
         }
+
+        .badge {
+            font-size: 11px;
+            margin: 2px;
+        }
     </style>
 @endpush
 
@@ -75,8 +80,9 @@
                 <table class="table table-bordered table-hover mb-0">
                     <thead>
                         <tr>
-                            <th width="10%">No</th>
-                            <th width="70%">Role Name</th>
+                            <th width="8%">No</th>
+                            <th width="20%">Role Name</th>
+                            <th width="52%">Permissions</th>
                             <th width="20%">Action</th>
                         </tr>
                     </thead>
@@ -85,11 +91,17 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $role->name }}</td>
+                                <td>
+                                    @forelse ($role->permissions as $permission)
+                                        <span class="badge bg-success">{{ $permission->name }}</span>
+                                    @empty
+                                        <span class="text-muted fst-italic">Tidak ada permission</span>
+                                    @endforelse
+                                </td>
                                 <td style="white-space: nowrap;">
                                     <a href="{{ route('admin.roles.edit', $role->id) }}" class="btn btn-warning btn-sm">
                                         <i class="bi bi-pencil"></i> Edit
                                     </a>
-
                                     <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST"
                                         style="display:inline;">
                                         @csrf
@@ -103,7 +115,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" class="text-center text-muted py-3">
+                                <td colspan="4" class="text-center text-muted py-3">
                                     Belum ada data role
                                 </td>
                             </tr>
